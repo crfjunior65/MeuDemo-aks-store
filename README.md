@@ -98,3 +98,7 @@ Com base neste estudo, meus próximos objetivos são:
 - Adicionar um novo microserviço à arquitetura, praticando a expansão do sistema.
 
 Este projeto foi uma experiência de aprendizado fantástica e reforça minha paixão por criar e gerenciar soluções robustas, escaláveis e automatizadas na nuvem.
+
+---
+
+Orientador: Josue Vidal
