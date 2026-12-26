@@ -66,16 +66,15 @@ As imagens são capturas de tela do meu próprio processo. IDs de assinatura e t
 
 ## 5. Principais Aprendizados
 
-- **O Poder da Automação com `azd`:** A Azure Developer CLI abstrai uma complexidade imensa, permitindo que um ambiente completo seja provisionado com um único comando (`azd up`).
-- **Flexibilidade da Infraestrutura como Código:** A possibilidade de escolher entre Bicep e Terraform para provisionar a mesma arquitetura é um grande diferencial, adaptando-se à preferência da equipe.
-- **Complexidade Real de Microserviços:** Lidar com uma arquitetura poliglota, comunicação assíncrona e dependências entre serviços foi um exercício prático de grande valor.
-- **Importância da Observabilidade:** A integração com o Azure Monitor desde o início é crucial para entender o comportamento de um sistema distribuído.
+- **Ciclo básico do AKS pela CLI:** `az login`, `az aks create`, `az aks get-credentials` e `kubectl apply` bastam para ter um cluster com a aplicação no ar.
+- **Dimensionamento:** um cluster de 1 nó atende o laboratório, e o custo exige apagar o grupo de recursos ao terminar.
+- **Dependências dentro do cluster:** MongoDB e RabbitMQ rodando como pods mostram a arquitetura da aplicação, mas não substituem serviços gerenciados em produção.
 
 ## 6. Próximos Passos
 
 Com base neste estudo, meus próximos objetivos são:
-- Explorar as configurações de rede avançada com o Istio, já presente no projeto.
-- Aprofundar nas estratégias de monitoramento, criando dashboards e alertas customizados no Azure Monitor.
+- Provisionar o mesmo cluster com Terraform ou Bicep.
+- Habilitar monitoramento (Azure Monitor ou Prometheus e Grafana).
 - Adicionar um novo microserviço à arquitetura, praticando a expansão do sistema.
 
 Este projeto foi uma experiência de aprendizado fantástica e reforça minha paixão por criar e gerenciar soluções robustas, escaláveis e automatizadas na nuvem.
