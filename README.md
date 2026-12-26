@@ -14,72 +14,53 @@ O projeto simula uma aplicação de e-commerce baseada em uma arquitetura de mic
 
 ## 3. Tecnologias e Recursos Utilizados
 
-Esta jornada envolveu um ecossistema rico e moderno de tecnologias e serviços do Azure:
+O que foi de fato usado nesta execução:
 
-- **Cloud & Serviços Azure:**
-  - **Azure Kubernetes Service (AKS):** Orquestração dos contêineres.
-  - **Azure Cosmos DB:** Banco de dados NoSQL para persistência de dados.
-  - **Azure Service Bus:** Fila para comunicação assíncrona entre microserviços.
-  - **Azure OpenAI:** Utilizado para funcionalidades de inteligência artificial.
-  - **Azure Container Registry (ACR):** Registro privado para as imagens Docker.
-  - **Azure Monitor & Log Analytics:** Observabilidade, monitoramento e coleta de logs.
+- **Azure Kubernetes Service (AKS):** cluster `myAKSCluster` com 1 nó (`standard_b2ps_v2`), no grupo de recursos `myResourceGroup`, região South Central US.
+- **Azure CLI (`az`):** login, criação do cluster (`az aks create`) e obtenção das credenciais (`az aks get-credentials`).
+- **Kubernetes & `kubectl`:** namespace `pets` e aplicação do manifesto `aks-store-all-in-one.yaml`.
+- **Aplicação de exemplo (AKS Store Demo):** microserviços em contêineres, com MongoDB e RabbitMQ rodando dentro do próprio cluster.
 
-- **Infraestrutura como Código (IaC):**
-  - **Bicep & Terraform:** Duas opções para provisionar de forma declarativa e automatizada todos os recursos no Azure.
-
-- **Deployment e Orquestração:**
-  - **Kubernetes & Kubectl:** Gerenciamento e interação com o cluster.
-  - **Docker & Docker Compose:** Containerização das aplicações para desenvolvimento local.
-  - **Helm & Kustomize:** Estratégias avançadas para empacotamento e customização de deployments no Kubernetes.
-
-- **Automação e CI/CD:**
-  - **Azure Developer CLI (`azd`):** Ferramenta de automação para simplificar o provisionamento e o deploy.
-  - **GitHub Actions:** Pipeline completo de Integração Contínua e Entrega Contínua.
-
-- **Microserviços (Linguagens):**
-  - **Python, Go, Node.js, e Rust:** Demonstrando uma arquitetura poliglota realista.
-
-- **Testes:**
-  - **Playwright:** Para testes automatizados end-to-end da aplicação.
+O projeto original da Microsoft prevê também Cosmos DB, Service Bus, Azure OpenAI, ACR, Bicep/Terraform, Helm, Kustomize, `azd` e GitHub Actions. **Nenhum desses itens foi provisionado ou usado neste laboratório.**
 
 ## 4. Jornada de Execução e Evidências
 
-Recriei todo o ambiente do zero, seguindo os passos da demonstração. As imagens abaixo são capturas de tela do meu próprio processo, evidenciando a execução bem-sucedida de cada etapa.
+As imagens são capturas de tela do meu próprio processo. IDs de assinatura e tenant foram ocultados.
 
 ---
 
-**1. Configuração da CLI do Azure e `kubectl`**
-*O ponto de partida: preparando o ambiente local para interagir com o Azure e o futuro cluster Kubernetes.*
+**1. Login na CLI do Azure e criação do cluster**
+*`az login`, seleção da assinatura e `az aks create --resource-group myResourceGroup --name myAKSCluster --node-vm-size standard_b2ps_v2 --node-count 1 --generate-ssh-keys`.*
 ![Configuração da CLI](Imagens/cli-aks.png)
 
 ---
 
-**2. Provisionamento do Cluster AKS**
-*A infraestrutura como código em ação, criando o cluster AKS e todos os recursos dependentes no Azure.*
+**2. Cluster criado no portal**
+*O recurso `myAKSCluster` aparece no grupo `myResourceGroup`.*
 ![Cluster AKS Criado](Imagens/aks-criado.png)
 
 ---
 
-**3. Conectando ao Cluster via CLI**
-*Após o provisionamento, o primeiro acesso ao cluster usando `kubectl` para verificar a conexão.*
+**3. Conectando ao cluster via CLI**
+*`az aks get-credentials` e primeiro acesso com `kubectl`.*
 ![Conectando ao AKS](Imagens/conectando-AKS-CLI.png)
 
 ---
 
-**4. Deploy dos Serviços no Cluster**
-*Executando os scripts de deploy que aplicam os manifestos Kubernetes e sobem os microserviços.*
+**4. Deploy da aplicação**
+*Criação do namespace `pets` e `kubectl apply` do manifesto `aks-store-all-in-one.yaml`.*
 ![Deploy dos Serviços](Imagens/ClusterDeplyClusterServices-CLI.png)
 
 ---
 
-**5. Verificação dos Recursos Implantados**
-*Usando `kubectl get all` para inspecionar todos os pods, services, deployments e outros recursos criados no namespace da aplicação.*
+**5. Verificação dos recursos**
+*`kubectl get all` no namespace da aplicação.*
 ![kubectl get all](Imagens/kubectl-getall.png)
 
 ---
 
-**6. Aplicação em Funcionamento**
-*Evidência do resultado final: a aplicação de pets (usada como exemplo no deploy) rodando, com seu frontend e backend operacionais.*
+**6. Aplicação em funcionamento**
+*Frontend e backend da loja de pets respondendo.*
 ![Frontend da Aplicação](Imagens/FrontEnd-Pets.png)
 ![Backend da Aplicação](Imagens/BackEnd-Pets.png)
 
